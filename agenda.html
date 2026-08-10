@@ -47,7 +47,7 @@
     <!-- akhir jumbotron -->
 
     <!-- agenda -->
-    <div class="container-fluid agenda mt-5">
+    <div class="container-fluid agenda mt-5" id="agenda">
       <div class="row justify-content-center text-center px-4">
         <div class="col header">
           <h2>Agenda Kegiatan Pelatihan</h2>
@@ -92,7 +92,7 @@
     </div>
     <!-- ahir agenda -->
     <!-- bimbel -->
-    <div class="container-fluid bimbel">
+    <div class="container-fluid bimbel" id="bimbel">
       <div class="row justify-content-center text-center mb-4 px-3">
         <div class="col header">
           <h2>Program Bimbingan Belajar</h2>
@@ -110,7 +110,7 @@
                 LAYANAN KHUSUS : Membaca tanpa mengeja,Menulis,Berhitung,Dikte <br />
                 Jadwal : Senin-Rabu-Jumat <br />Waktu : 16.00 s.d 17.30 WIB
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#calistungA">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -124,7 +124,7 @@
                 LAYANAN KHUSUS : Membaca tanpa mengeja,Menulis,Berhitung,Dikte <br />
                 Jadwal : Selasa-Kamis-Sabtu <br />Waktu : 16.00 s.d 17.30 WIB
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#calistungB">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -213,7 +213,7 @@
                 <input type="text" class="form-control" id="alamat" name="alamat" required autocomplete="off" />
               </div>
               <div class="form-group">
-                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
                 <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
               </div>
               <div class="form-group">
@@ -265,7 +265,7 @@
                 <input type="text" class="form-control" id="alamat" name="alamat" required autocomplete="off" />
               </div>
               <div class="form-group">
-                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
                 <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
               </div>
               <div class="form-group">
@@ -278,10 +278,7 @@
               <div class="modal-footer">
                 <button type="button" class="btn btn-secondary public-tutup" data-dismiss="modal">Tutup</button>
                 <button type="submit" class="btn btn-primary public-kirim">Kirim</button>
-                <!-- <button class="btn btn-primary public-loading d-none" type="button" disabled>
-                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                  Sedang Mengirim data...
-                </button> -->
+
                 <button class="btn btn-primary public-loading d-none" type="button" disabled>
                   <span class="loader"></span>
                   Sedang Mengirim data...
@@ -333,6 +330,132 @@
     </div>
     <!-- ahir pelatihan AI -->
 
+    <!-- awal modal calistungA -->
+    <div class="modal fade" id="calistungA" tabindex="-1" role="dialog" aria-labelledby="calistungALabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="calistungALabel">Form Pendaftaran Calistung A</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="calistungA">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold"">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="number" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible calistungA-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary calistungA-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary calistungA-kirim">Kirim</button>
+                <button class="btn btn-primary calistungA-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir modal calistungA -->
+
+    <!-- awal calistungB -->
+    <div class="modal fade" id="calistungB" tabindex="-1" role="dialog" aria-labelledby="calistungBLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="calistungBLabel">Form Pendaftaran Calistung B</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="calistungB">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold"">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="number" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible calistungB-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary calistungB-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary calistungB-kirim">Kirim</button>
+                <button class="btn btn-primary calistungB-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir calistungB -->
+
     <!-- footer -->
     <div class="container-fluid footer">
       <div class="row justify-content-center text-center">
@@ -355,137 +478,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
 
     <script src="script.js"></script>
-
-    <script>
-      // const scriptURL = "https://script.google.com/macros/s/AKfycbweJTPgDGht9ZxDkdsn_sOScXmsMm6WN0GRuR_ok2JCTPfH9E8VOFEMqirIp61VNftt/exec";
-      // const form = document.forms["intrakurikuler"];
-      // const intraLoading = document.querySelector(".intra-loading");
-      // const intraKirim = document.querySelector(".intra-kirim");
-      // const intraAlert = document.querySelector(".intra-alert");
-
-      // form.addEventListener("submit", (e) => {
-      //   e.preventDefault();
-      //   //tampil kan btn-loading dan hilangkan btn-kirim
-      //   intraLoading.classList.toggle("d-none");
-      //   intraKirim.classList.toggle("d-none");
-      //   setTimeout(() => {
-      //     intraLoading.classList.add("d-none");
-      //     intraKirim.classList.remove("d-none");
-      //     intraAlert.classList.remove("d-none");
-      //     form.reset();
-      //   }, 3000);
-      // });
-
-      const scriptURL = "https://script.google.com/macros/s/AKfycbxqZQjN-Qz1ktNpdDAVTip-GLdWKA1kdmvQuAgJtZQAB7CcH8DjsoANwZEhRGEBbkSw/exec";
-      const form = document.forms["intrakurikuler"];
-      const intraLoading = document.querySelector(".intra-loading");
-      const intraKirim = document.querySelector(".intra-kirim");
-      const intraTutup = document.querySelector(".intra-tutup");
-      const intraAlert = document.querySelector(".intra-alert");
-
-      form.addEventListener("submit", (e) => {
-        // Jangan reload halaman
-        e.preventDefault();
-
-        // Tampilkan loading
-        intraLoading.classList.remove("d-none");
-        intraKirim.classList.add("d-none");
-        intraTutup.classList.add("d-none");
-
-        // KIRIM DATA KE GOOGLE APPS SCRIPT
-        fetch(scriptURL, {
-          method: "POST",
-          body: new FormData(form),
-        })
-          .then((response) => response.json())
-
-          .then((response) => {
-            console.log("Berhasil:", response);
-
-            // Sembunyikan loading
-            intraLoading.classList.add("d-none");
-
-            // Tampilkan tombol Kirim
-            intraKirim.classList.remove("d-none");
-            intraTutup.classList.remove("d-none");
-
-            // Tampilkan pesan berhasil
-            intraAlert.classList.remove("d-none");
-            intraAlert.classList.add("bounce");
-            //hilangkan alert
-            setTimeout(() => {
-              intraAlert.classList.add("d-none");
-            }, 6000);
-
-            // Kosongkan form
-            form.reset();
-          })
-
-          .catch((error) => {
-            console.error("Error:", error);
-
-            intraLoading.classList.add("d-none");
-            intraKirim.classList.remove("d-none");
-
-            alert("Data gagal dikirim!");
-          });
-      });
-
-      // public speaking
-      const scriptURLPublic = "https://script.google.com/macros/s/AKfycbzo9edx0Qxjh5jZzue4yzV6H33jp7JsHlFQSfa5C0PIo9LvW9FUvYQRY6SzC1ipPZ070A/exec";
-      const formPublic = document.forms["publicspeaking"];
-      const publicLoading = document.querySelector(".public-loading");
-      const publicKirim = document.querySelector(".public-kirim");
-      const publicTutup = document.querySelector(".public-tutup");
-      const publicAlert = document.querySelector(".public-alert");
-
-      formPublic.addEventListener("submit", (e) => {
-        // Jangan reload halaman
-        e.preventDefault();
-
-        // Tampilkan loading
-        publicLoading.classList.remove("d-none");
-        publicKirim.classList.add("d-none");
-        publicTutup.classList.add("d-none");
-
-        // KIRIM DATA KE GOOGLE APPS SCRIPT
-        fetch(scriptURLPublic, {
-          method: "POST",
-          body: new FormData(formPublic),
-        })
-          .then((response) => response.json())
-
-          .then((response) => {
-            console.log("Berhasil:", response);
-
-            // Sembunyikan loading
-            publicLoading.classList.add("d-none");
-
-            // Tampilkan tombol Kirim
-            publicKirim.classList.remove("d-none");
-            publicTutup.classList.remove("d-none");
-
-            // Tampilkan pesan berhasil
-            publicAlert.classList.remove("d-none");
-            publicAlert.classList.add("bounce");
-            //hilangkan alert
-            setTimeout(() => {
-              publicAlert.classList.add("d-none");
-            }, 6000);
-
-            // Kosongkan form
-            formPublic.reset();
-          })
-
-          .catch((error) => {
-            console.error("Error:", error);
-
-            publicLoading.classList.add("d-none");
-            publicKirim.classList.remove("d-none");
-
-            alert("Data gagal dikirim!");
-          });
-      });
-    </script>
   </body>
 </html>
