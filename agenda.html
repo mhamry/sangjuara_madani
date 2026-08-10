@@ -212,7 +212,7 @@
               <div class="alert alert-warning alert-dismissible fade show intra-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil.</div>
               <!-- batas alert -->
               <div class="modal-footer">
-                <!-- <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button> -->
+                <button type="button" class="btn btn-secondary intra-tutup" data-dismiss="modal">Tutup</button>
                 <button type="submit" class="btn btn-primary intra-kirim">Kirim</button>
                 <button class="btn btn-primary intra-loading d-none" type="button" disabled>
                   <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
@@ -352,6 +352,7 @@
       const form = document.forms["intrakurikuler"];
       const intraLoading = document.querySelector(".intra-loading");
       const intraKirim = document.querySelector(".intra-kirim");
+      const intraTutup = document.querySelector(".intra-tutup");
       const intraAlert = document.querySelector(".intra-alert");
 
       form.addEventListener("submit", (e) => {
@@ -361,6 +362,7 @@
         // Tampilkan loading
         intraLoading.classList.remove("d-none");
         intraKirim.classList.add("d-none");
+        intraTutup.classList.add("d-none");
 
         // KIRIM DATA KE GOOGLE APPS SCRIPT
         fetch(scriptURL, {
@@ -377,6 +379,7 @@
 
             // Tampilkan tombol Kirim
             intraKirim.classList.remove("d-none");
+            intraTutup.classList.remove("d-none");
 
             // Tampilkan pesan berhasil
             intraAlert.classList.remove("d-none");
