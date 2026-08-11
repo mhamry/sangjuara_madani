@@ -524,3 +524,227 @@ formcalistungB.addEventListener("submit", (e) => {
       alert("Data gagal dikirim!");
     });
 });
+
+//kelas Dua
+
+const scriptURLkelasDua = "https://script.google.com/macros/s/AKfycbyvXsyAkm_NbLfc_lqPz0REmB7lHHlrMuCYxMgIrLbA_0dF-cod3hEaRLWC2O5TfUlW/exec";
+const formkelasDua = document.forms["kelasDua"];
+const kelasDuaLoading = document.querySelector(".kelasDua-loading");
+const kelasDuaKirim = document.querySelector(".kelasDua-kirim");
+const kelasDuaTutup = document.querySelector(".kelasDua-tutup");
+const kelasDuaAlert = document.querySelector(".kelasDua-alert");
+
+formkelasDua.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  kelasDuaLoading.classList.remove("d-none");
+  kelasDuaKirim.classList.add("d-none");
+  kelasDuaTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLkelasDua, {
+    method: "POST",
+    body: new FormData(formkelasDua),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      kelasDuaLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      kelasDuaKirim.classList.remove("d-none");
+      kelasDuaTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      kelasDuaAlert.classList.remove("d-none");
+      kelasDuaAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        kelasDuaAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formkelasDua.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      kelasDuaLoading.classList.add("d-none");
+      kelasDuaKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
+//Kelas tiga
+const scriptURLkelasTiga = "https://script.google.com/macros/s/AKfycbw-T_yZCXd_jB9FLms6B2Q3qEBHXpZbK6RpZgR3S4qkQG2S15M_AcsbvsEdC1tGgS9g/exec";
+const formkelasTiga = document.forms["kelasTiga"];
+const kelasTigaLoading = document.querySelector(".kelasTiga-loading");
+const kelasTigaKirim = document.querySelector(".kelasTiga-kirim");
+const kelasTigaTutup = document.querySelector(".kelasTiga-tutup");
+const kelasTigaAlert = document.querySelector(".kelasTiga-alert");
+
+formkelasTiga.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  kelasTigaLoading.classList.remove("d-none");
+  kelasTigaKirim.classList.add("d-none");
+  kelasTigaTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLkelasTiga, {
+    method: "POST",
+    body: new FormData(formkelasTiga),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      kelasTigaLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      kelasTigaKirim.classList.remove("d-none");
+      kelasTigaTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      kelasTigaAlert.classList.remove("d-none");
+      kelasTigaAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        kelasTigaAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formkelasTiga.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      kelasTigaLoading.classList.add("d-none");
+      kelasTigaKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
+//Bimbel Kelas Empat
+const scriptURLkelasEmpat = "https://script.google.com/macros/s/AKfycbxcl1agqq99OFmnsqjJ7w8PETcsdllUUpiWDub-pewRcZr3fX4CFA1HvrmLb5wU_qjb/exec";
+const formkelasEmpat = document.forms["kelasEmpat"];
+const kelasEmpatLoading = document.querySelector(".kelasEmpat-loading");
+const kelasEmpatKirim = document.querySelector(".kelasEmpat-kirim");
+const kelasEmpatTutup = document.querySelector(".kelasEmpat-tutup");
+const kelasEmpatAlert = document.querySelector(".kelasEmpat-alert");
+
+formkelasEmpat.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  kelasEmpatLoading.classList.remove("d-none");
+  kelasEmpatKirim.classList.add("d-none");
+  kelasEmpatTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLkelasEmpat, {
+    method: "POST",
+    body: new FormData(formkelasEmpat),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      kelasEmpatLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      kelasEmpatKirim.classList.remove("d-none");
+      kelasEmpatTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      kelasEmpatAlert.classList.remove("d-none");
+      kelasEmpatAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        kelasEmpatAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formkelasEmpat.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      kelasEmpatLoading.classList.add("d-none");
+      kelasEmpatKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+//Bimbel Kelas Enam
+const scriptURLkelasEnam = "https://script.google.com/macros/s/AKfycbwN8w0VRxK7CXTHoqDOomr44wTpNn0oPvZFa1ehV3-v1bDppDpWo8FFq0356CY4LCiC/exec";
+const formkelasEnam = document.forms["kelasEnam"];
+const kelasEnamLoading = document.querySelector(".kelasEnam-loading");
+const kelasEnamKirim = document.querySelector(".kelasEnam-kirim");
+const kelasEnamTutup = document.querySelector(".kelasEnam-tutup");
+const kelasEnamAlert = document.querySelector(".kelasEnam-alert");
+
+formkelasEnam.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  kelasEnamLoading.classList.remove("d-none");
+  kelasEnamKirim.classList.add("d-none");
+  kelasEnamTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLkelasEnam, {
+    method: "POST",
+    body: new FormData(formkelasEnam),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      kelasEnamLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      kelasEnamKirim.classList.remove("d-none");
+      kelasEnamTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      kelasEnamAlert.classList.remove("d-none");
+      kelasEnamAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        kelasEnamAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formkelasEnam.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      kelasEnamLoading.classList.add("d-none");
+      kelasEnamKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
