@@ -56,6 +56,50 @@ window.onscroll = () => {
   }
 };
 
+//sweet alert
+
+document.querySelectorAll(".tombol-hapus").forEach(function (tombol) {
+  tombol.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const href = this.getAttribute("href");
+
+    // Swal.fire({
+    //   title: "Are you sure?",
+    //   text: "You won't be able to revert this!",
+    //   icon: "warning",
+    //   showCancelButton: true,
+    //   confirmButtonColor: "#3085d6",
+    //   cancelButtonColor: "#d33",
+    //   confirmButtonText: "Yes, delete it!",
+    // }).then((result) => {
+    //   if (result.isConfirmed)
+    //     Swal.fire({
+    //       title: "Deleted!",
+    //       text: "Your file has been deleted.",
+    //       icon: "success",
+    //     }).then(() => {
+    //       document.location.href = href;
+    //     });
+    // });
+
+    Swal.fire({
+      title: "Yakin?",
+      text: "Data mahasiswa akan dihapus!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Ya, hapus!",
+      cancelButtonText: "Batal",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        document.location.href = href;
+      }
+    });
+  });
+});
+
 //batas
 // const scriptURL = "https://script.google.com/macros/s/AKfycbweJTPgDGht9ZxDkdsn_sOScXmsMm6WN0GRuR_ok2JCTPfH9E8VOFEMqirIp61VNftt/exec";
 // const form = document.forms["intrakurikuler"];
@@ -83,6 +127,7 @@ const intraLoading = document.querySelector(".intra-loading");
 const intraKirim = document.querySelector(".intra-kirim");
 const intraTutup = document.querySelector(".intra-tutup");
 const intraAlert = document.querySelector(".intra-alert");
+const waGroup = document.querySelector(".waGroup");
 
 form.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -116,7 +161,11 @@ form.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         intraAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       form.reset();
@@ -139,6 +188,7 @@ const publicLoading = document.querySelector(".public-loading");
 const publicKirim = document.querySelector(".public-kirim");
 const publicTutup = document.querySelector(".public-tutup");
 const publicAlert = document.querySelector(".public-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formPublic.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -172,7 +222,11 @@ formPublic.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         publicAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formPublic.reset();
@@ -195,6 +249,7 @@ const iptekLoading = document.querySelector(".iptek-loading");
 const iptekKirim = document.querySelector(".iptek-kirim");
 const iptekTutup = document.querySelector(".iptek-tutup");
 const iptekAlert = document.querySelector(".iptek-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formiptek.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -225,10 +280,15 @@ formiptek.addEventListener("submit", (e) => {
       // Tampilkan pesan berhasil
       iptekAlert.classList.remove("d-none");
       iptekAlert.classList.add("bounce");
+
       //hilangkan alert
       setTimeout(() => {
         iptekAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formiptek.reset();
@@ -251,6 +311,7 @@ const literasiLoading = document.querySelector(".literasi-loading");
 const literasiKirim = document.querySelector(".literasi-kirim");
 const literasiTutup = document.querySelector(".literasi-tutup");
 const literasiAlert = document.querySelector(".literasi-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formliterasi.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -281,10 +342,15 @@ formliterasi.addEventListener("submit", (e) => {
       // Tampilkan pesan berhasil
       literasiAlert.classList.remove("d-none");
       literasiAlert.classList.add("bounce");
+
       //hilangkan alert
       setTimeout(() => {
         literasiAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formliterasi.reset();
@@ -307,6 +373,7 @@ const canvaLoading = document.querySelector(".canva-loading");
 const canvaKirim = document.querySelector(".canva-kirim");
 const canvaTutup = document.querySelector(".canva-tutup");
 const canvaAlert = document.querySelector(".canva-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formcanva.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -337,10 +404,15 @@ formcanva.addEventListener("submit", (e) => {
       // Tampilkan pesan berhasil
       canvaAlert.classList.remove("d-none");
       canvaAlert.classList.add("bounce");
+
       //hilangkan alert
       setTimeout(() => {
         canvaAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formcanva.reset();
@@ -357,12 +429,14 @@ formcanva.addEventListener("submit", (e) => {
 });
 
 //Poster
+
 const scriptURLposter = "https://script.google.com/macros/s/AKfycbxK8KUhkWgVNpIMNNfdrq9W8x7qgdOPqRYVGdTf67vyfv9V7SvFwLXYBjwLQcS-H1nS/exec";
 const formposter = document.forms["poster"];
 const posterLoading = document.querySelector(".poster-loading");
 const posterKirim = document.querySelector(".poster-kirim");
 const posterTutup = document.querySelector(".poster-tutup");
 const posterAlert = document.querySelector(".poster-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formposter.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -393,10 +467,15 @@ formposter.addEventListener("submit", (e) => {
       // Tampilkan pesan berhasil
       posterAlert.classList.remove("d-none");
       posterAlert.classList.add("bounce");
+
       //hilangkan alert
       setTimeout(() => {
         posterAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formposter.reset();
@@ -419,6 +498,7 @@ const calistungALoading = document.querySelector(".calistungA-loading");
 const calistungAKirim = document.querySelector(".calistungA-kirim");
 const calistungATutup = document.querySelector(".calistungA-tutup");
 const calistungAAlert = document.querySelector(".calistungA-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formcalistungA.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -452,7 +532,10 @@ formcalistungA.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         calistungAAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formcalistungA.reset();
@@ -476,6 +559,7 @@ const calistungBLoading = document.querySelector(".calistungB-loading");
 const calistungBKirim = document.querySelector(".calistungB-kirim");
 const calistungBTutup = document.querySelector(".calistungB-tutup");
 const calistungBAlert = document.querySelector(".calistungB-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formcalistungB.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -509,7 +593,11 @@ formcalistungB.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         calistungBAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formcalistungB.reset();
@@ -533,6 +621,7 @@ const kelasDuaLoading = document.querySelector(".kelasDua-loading");
 const kelasDuaKirim = document.querySelector(".kelasDua-kirim");
 const kelasDuaTutup = document.querySelector(".kelasDua-tutup");
 const kelasDuaAlert = document.querySelector(".kelasDua-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formkelasDua.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -566,7 +655,11 @@ formkelasDua.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         kelasDuaAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formkelasDua.reset();
@@ -589,6 +682,7 @@ const kelasTigaLoading = document.querySelector(".kelasTiga-loading");
 const kelasTigaKirim = document.querySelector(".kelasTiga-kirim");
 const kelasTigaTutup = document.querySelector(".kelasTiga-tutup");
 const kelasTigaAlert = document.querySelector(".kelasTiga-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formkelasTiga.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -622,7 +716,11 @@ formkelasTiga.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         kelasTigaAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formkelasTiga.reset();
@@ -645,6 +743,7 @@ const kelasEmpatLoading = document.querySelector(".kelasEmpat-loading");
 const kelasEmpatKirim = document.querySelector(".kelasEmpat-kirim");
 const kelasEmpatTutup = document.querySelector(".kelasEmpat-tutup");
 const kelasEmpatAlert = document.querySelector(".kelasEmpat-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formkelasEmpat.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -678,7 +777,11 @@ formkelasEmpat.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         kelasEmpatAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formkelasEmpat.reset();
@@ -700,6 +803,7 @@ const kelasEnamLoading = document.querySelector(".kelasEnam-loading");
 const kelasEnamKirim = document.querySelector(".kelasEnam-kirim");
 const kelasEnamTutup = document.querySelector(".kelasEnam-tutup");
 const kelasEnamAlert = document.querySelector(".kelasEnam-alert");
+const waGroup = document.querySelector(".waGroup");
 
 formkelasEnam.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -733,7 +837,11 @@ formkelasEnam.addEventListener("submit", (e) => {
       //hilangkan alert
       setTimeout(() => {
         kelasEnamAlert.classList.add("d-none");
-      }, 6000);
+      }, 5000);
+
+      setTimeout(() => {
+        waGroup.classList.remove("d-none");
+      }, 5000);
 
       // Kosongkan form
       formkelasEnam.reset();
