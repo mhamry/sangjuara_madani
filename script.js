@@ -188,6 +188,118 @@ formPublic.addEventListener("submit", (e) => {
     });
 });
 
+//Iptek
+const scriptURLiptek = "";
+const formiptek = document.forms["iptek"];
+const iptekLoading = document.querySelector(".iptek-loading");
+const iptekKirim = document.querySelector(".iptek-kirim");
+const iptekTutup = document.querySelector(".iptek-tutup");
+const iptekAlert = document.querySelector(".iptek-alert");
+
+formiptek.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  iptekLoading.classList.remove("d-none");
+  iptekKirim.classList.add("d-none");
+  iptekTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLiptek, {
+    method: "POST",
+    body: new FormData(formiptek),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      iptekLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      iptekKirim.classList.remove("d-none");
+      iptekTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      iptekAlert.classList.remove("d-none");
+      iptekAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        iptekAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formiptek.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      iptekLoading.classList.add("d-none");
+      iptekKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
+//Literasi
+const scriptURLliterasi = "";
+const formliterasi = document.forms["literasi"];
+const literasiLoading = document.querySelector(".literasi-loading");
+const literasiKirim = document.querySelector(".literasi-kirim");
+const literasiTutup = document.querySelector(".literasi-tutup");
+const literasiAlert = document.querySelector(".literasi-alert");
+
+formliterasi.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  literasiLoading.classList.remove("d-none");
+  literasiKirim.classList.add("d-none");
+  literasiTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLliterasi, {
+    method: "POST",
+    body: new FormData(formliterasi),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      literasiLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      literasiKirim.classList.remove("d-none");
+      literasiTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      literasiAlert.classList.remove("d-none");
+      literasiAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        literasiAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formliterasi.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      literasiLoading.classList.add("d-none");
+      literasiKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
 //CalistungA
 const scriptURLcalistungA = "https://script.google.com/macros/s/AKfycbw6w6mqDW5QCy9GzrHF-0CSDhuKSHPcfUpj676w55nkyvpbMI8iVyVQXLfWXIoV9ZP9/exec";
 const formcalistungA = document.forms["calistungA"];

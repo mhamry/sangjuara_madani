@@ -62,7 +62,7 @@
               <h5 class="card-title">02-04 Juli 2026</h5>
               <h6 class="card-subtitle mb-2 text-muted">Perancangan Poster pada Pembelajaran mendalam</h6>
               <p class="card-text">Berkarya, berbagi, menginspirasi melalui poster pembelajaran yang kreatif dan bermakna.</p>
-              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#literasi">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#poster">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -98,7 +98,7 @@
               <h5 class="card-title">05-07 Oktober 2026</h5>
               <h6 class="card-subtitle mb-2 text-muted">Optimalisasi Penerapan Iptek pada Pembelajaran</h6>
               <p class="card-text">Penguasaan dalam mengaplikasikan teknologi digital dalam menunjang proses pembelajaran di sekolah.</p>
-              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#literasi">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#iptek">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -110,7 +110,7 @@
               <h5 class="card-title">04-06 November 2026</h5>
               <h6 class="card-subtitle mb-2 text-muted">Pengembangan Media Pembelajaran dengan Aplikasi CANVA</h6>
               <p class="card-text">Membuat media pembeljaran yang menarik, kreatif dan inovatif.</p>
-              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#literasi">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#canva">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -176,7 +176,7 @@
                 LAYANAN : Diajarkan untuk semua mata pelajaran ,Layanan khusus english convertation dan Matematika cepat Trik menghafal materi cepat <br />Jadwal : Senin-Rabu-Jumat <br />
                 Waktu : 16.00 s.d 17.30 WIB
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#kelasDua">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -191,7 +191,7 @@
                 Jadwal : Senin-Rabu-Jumat <br />
                 Waktu : 16.00 s.d 17.30 WIB.
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#kelasTiga">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -205,7 +205,7 @@
                 LAYANAN : Diajarkan untuk semua mata pelajaran ,Layanan khusus english convertation dan Matematika cepat Trik menghafal materi cepat <br />
                 Jadwal : Selasa Kamis Sabtu <br />Waktu : 16.00 s.d 17.30 WIB.
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#kelasEmpat">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -220,7 +220,7 @@
                 Senin-rabu-jumat <br />
                 Waktu : 16.00 s.d 17.30 WIB.
               </p>
-              <a href="" class="btn btn-primary">Daftar sekarang</a>
+              <a href="" class="btn btn-primary" data-toggle="modal" data-target="#kelasEnam">Daftar sekarang</a>
             </div>
           </div>
         </div>
@@ -329,7 +329,7 @@
     </div>
     <!-- ahir seminar public speaking -->
 
-    <!-- pelatihan AI -->
+    <!-- awal literasi -->
     <div class="modal fade" id="literasi" tabindex="-1" role="dialog" aria-labelledby="literasiLabel" aria-hidden="true">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -340,7 +340,8 @@
             </button>
           </div>
           <div class="modal-body">
-            <form>
+            <form name="literasi">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
               <div class="form-group">
                 <label for="nama" class="font-weight-bold">Nama</label>
                 <input type="text" class="form-control" id="nama" name="nama" />
@@ -350,23 +351,171 @@
                 <input type="text" class="form-control" id="alamat" name="alamat" />
               </div>
               <div class="form-group">
-                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
                 <input type="text" class="form-control" id="sekolah" name="sekolah" />
               </div>
               <div class="form-group">
                 <label for="nowa" class="font-weight-bold">No WA</label>
                 <input type="tel" class="form-control" id="nowa" name="nowa" />
               </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible literasi-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
               <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-                <button type="button" class="btn btn-primary">Kirim</button>
+                <button type="button" class="btn btn-secondary literasi-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary literasi-kirim">Kirim</button>
+                <button class="btn btn-primary literasi-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
               </div>
             </form>
           </div>
         </div>
       </div>
     </div>
-    <!-- ahir pelatihan AI -->
+    <!-- ahir pelatihan literasi -->
+
+    <!-- awal iptek -->
+    <div class="modal fade" id="iptek" tabindex="-1" role="dialog" aria-labelledby="iptekLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="iptekLabel">Form Pendaftaran Pelatihan Optimalisasi Penerapan Iptek pada Pembelajaran</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="iptek">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" />
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible iptek-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary iptek-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary iptek-kirim">Kirim</button>
+                <button class="btn btn-primary iptek-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir iptek -->
+
+    <!-- awal canva -->
+    <div class="modal fade" id="canva" tabindex="-1" role="dialog" aria-labelledby="canvaLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="canvaLabel">Form Pendaftaran Pelatihan Pengembangan Media Pembelajaran dengan Aplikasi CANVA</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="canva">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" />
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible canva-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary canva-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary canva-kirim">Kirim</button>
+                <button class="btn btn-primary canva-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--ahir canva  -->
+
+    <!-- awal poster -->
+    <div class="modal fade" id="poster" tabindex="-1" role="dialog" aria-labelledby="posterLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="posterLabel">Form Pendaftaran Pelatihan Perancangan Poster pada Pembelajaran mendalam</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="poster">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Instansi</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" />
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible poster-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary poster-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary poster-kirim">Kirim</button>
+                <button class="btn btn-primary poster-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir poster -->
 
     <!-- awal modal calistungA -->
     <div class="modal fade" id="calistungA" tabindex="-1" role="dialog" aria-labelledby="calistungALabel" aria-hidden="true">
@@ -397,7 +546,9 @@
               <div class="mb-3">
                 <label for="kelas" class="form-label font-weight-bold">Kelas</label>
                 <select class="form-control" id="kelas" name="kelas" required>
-                  <option selected>Pilih Kelas</option>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="PAUD">Anak Paud</option>
+                  <option value="TK">Anak Tk</option>
                   <option value="I">Kelas I</option>
                   <option value="II">Kelas II</option>
                   <option value="III">Kelas III</option>
@@ -460,7 +611,9 @@
               <div class="mb-3">
                 <label for="kelas" class="form-label font-weight-bold">Kelas</label>
                 <select class="form-control" id="kelas" name="kelas" required>
-                  <option selected>Pilih Kelas</option>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="PAUD">Anak Paud</option>
+                  <option value="TK">Anak Tk</option>
                   <option value="I">Kelas I</option>
                   <option value="II">Kelas II</option>
                   <option value="III">Kelas III</option>
@@ -493,6 +646,258 @@
       </div>
     </div>
     <!-- ahir calistungB -->
+
+    <!-- awal kelas2 -->
+    <div class="modal fade" id="kelasDua" tabindex="-1" role="dialog" aria-labelledby="kelasDuaLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="kelasDuaLabel">Form Pendaftaran Bimbingan Belajar untuk Kelas Dua</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="kelasDua">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible kelasDua-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary kelasDua-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary kelasDua-kirim">Kirim</button>
+                <button class="btn btn-primary kelasDua-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir kelas2 -->
+
+    <!-- awal kelas3 -->
+    <div class="modal fade" id="kelasTiga" tabindex="-1" role="dialog" aria-labelledby="kelasTigaLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="kelasTigaLabel">Form Pendaftaran Bimbingan Belajar untuk Kelas Tiga</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="kelasTiga">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible kelasTiga-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary kelasTiga-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary kelasTiga-kirim">Kirim</button>
+                <button class="btn btn-primary kelasTiga-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir kelas3 -->
+
+    <!-- awal kelas4 -->
+    <div class="modal fade" id="kelasEmpat" tabindex="-1" role="dialog" aria-labelledby="kelasEmpatLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="kelasEmpatLabel">Form Pendaftaran Bimbingan Belajar untuk Kelas Empat</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="kelasEmpat">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible kelasEmpat-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary kelasEmpat-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary kelasEmpat-kirim">Kirim</button>
+                <button class="btn btn-primary kelasEmpat-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir kelas4 -->
+
+    <!-- awal kelas6 -->
+    <div class="modal fade" id="kelasEnam" tabindex="-1" role="dialog" aria-labelledby="kelasEnamLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="kelasEnamLabel">Form Pendaftaran Bimbingan Belajar untuk Kelas Enam</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <form name="kelasEnam">
+              <input type="hidden" name="sheet_name" value="Sheet1" />
+              <div class="form-group">
+                <label for="nama" class="font-weight-bold">Nama</label>
+                <input type="text" class="form-control" id="nama" name="nama" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="alamat" class="font-weight-bold">Alamat</label>
+                <input type="text" class="form-control" id="alamat" name="alamat" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="sekolah" class="font-weight-bold">Sekolah Asal</label>
+                <input type="text" class="form-control" id="sekolah" name="sekolah" required autocomplete="off" />
+              </div>
+
+              <div class="mb-3">
+                <label for="kelas" class="form-label font-weight-bold">Kelas</label>
+                <select class="form-control" id="kelas" name="kelas" required>
+                  <option selected disabled>Pilih Kelas</option>
+                  <option value="I">Kelas I</option>
+                  <option value="II">Kelas II</option>
+                  <option value="III">Kelas III</option>
+                  <option value="IV">Kelas IV</option>
+                  <option value="V">Kelas V</option>
+                  <option value="VI">Kelas VI</option>
+                  <option value="VII">Kelas VII</option>
+                  <option value="VIII">Kelas VIII</option>
+                  <option value="IX">Kelas IX</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nowa" class="font-weight-bold">No WA</label>
+                <input type="tel" class="form-control" id="nowa" name="nowa" required autocomplete="off" />
+              </div>
+              <!-- alert -->
+              <div class="alert alert-success alert-dismissible kelasEnam-alert d-none" role="alert"><strong>Selamat!</strong> Pendaftaran berhasil, Data anda sudah tersimpan</div>
+              <!-- batas alert -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary kelasEnam-tutup" data-dismiss="modal">Tutup</button>
+                <button type="submit" class="btn btn-primary kelasEnam-kirim">Kirim</button>
+                <button class="btn btn-primary kelasEnam-loading d-none" type="button" disabled>
+                  <span class="loader"></span>
+                  Sedang Mengirim data...
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ahir kelas6 -->
 
     <!-- footer -->
     <div class="container-fluid footer">
