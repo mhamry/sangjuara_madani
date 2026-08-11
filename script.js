@@ -127,7 +127,6 @@ const intraLoading = document.querySelector(".intra-loading");
 const intraKirim = document.querySelector(".intra-kirim");
 const intraTutup = document.querySelector(".intra-tutup");
 const intraAlert = document.querySelector(".intra-alert");
-const waGroup = document.querySelector(".waGroup");
 
 form.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -164,7 +163,7 @@ form.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -188,7 +187,6 @@ const publicLoading = document.querySelector(".public-loading");
 const publicKirim = document.querySelector(".public-kirim");
 const publicTutup = document.querySelector(".public-tutup");
 const publicAlert = document.querySelector(".public-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formPublic.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -225,7 +223,7 @@ formPublic.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -249,7 +247,6 @@ const iptekLoading = document.querySelector(".iptek-loading");
 const iptekKirim = document.querySelector(".iptek-kirim");
 const iptekTutup = document.querySelector(".iptek-tutup");
 const iptekAlert = document.querySelector(".iptek-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formiptek.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -287,7 +284,7 @@ formiptek.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -311,7 +308,6 @@ const literasiLoading = document.querySelector(".literasi-loading");
 const literasiKirim = document.querySelector(".literasi-kirim");
 const literasiTutup = document.querySelector(".literasi-tutup");
 const literasiAlert = document.querySelector(".literasi-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formliterasi.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -349,7 +345,7 @@ formliterasi.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -373,7 +369,6 @@ const canvaLoading = document.querySelector(".canva-loading");
 const canvaKirim = document.querySelector(".canva-kirim");
 const canvaTutup = document.querySelector(".canva-tutup");
 const canvaAlert = document.querySelector(".canva-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formcanva.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -411,7 +406,7 @@ formcanva.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -436,7 +431,6 @@ const posterLoading = document.querySelector(".poster-loading");
 const posterKirim = document.querySelector(".poster-kirim");
 const posterTutup = document.querySelector(".poster-tutup");
 const posterAlert = document.querySelector(".poster-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formposter.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -474,7 +468,7 @@ formposter.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -498,7 +492,6 @@ const calistungALoading = document.querySelector(".calistungA-loading");
 const calistungAKirim = document.querySelector(".calistungA-kirim");
 const calistungATutup = document.querySelector(".calistungA-tutup");
 const calistungAAlert = document.querySelector(".calistungA-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formcalistungA.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -534,7 +527,7 @@ formcalistungA.addEventListener("submit", (e) => {
         calistungAAlert.classList.add("d-none");
       }, 5000);
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -559,7 +552,6 @@ const calistungBLoading = document.querySelector(".calistungB-loading");
 const calistungBKirim = document.querySelector(".calistungB-kirim");
 const calistungBTutup = document.querySelector(".calistungB-tutup");
 const calistungBAlert = document.querySelector(".calistungB-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formcalistungB.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -596,7 +588,7 @@ formcalistungB.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -621,7 +613,6 @@ const kelasDuaLoading = document.querySelector(".kelasDua-loading");
 const kelasDuaKirim = document.querySelector(".kelasDua-kirim");
 const kelasDuaTutup = document.querySelector(".kelasDua-tutup");
 const kelasDuaAlert = document.querySelector(".kelasDua-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formkelasDua.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -658,7 +649,7 @@ formkelasDua.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -682,7 +673,6 @@ const kelasTigaLoading = document.querySelector(".kelasTiga-loading");
 const kelasTigaKirim = document.querySelector(".kelasTiga-kirim");
 const kelasTigaTutup = document.querySelector(".kelasTiga-tutup");
 const kelasTigaAlert = document.querySelector(".kelasTiga-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formkelasTiga.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -719,7 +709,7 @@ formkelasTiga.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -743,7 +733,6 @@ const kelasEmpatLoading = document.querySelector(".kelasEmpat-loading");
 const kelasEmpatKirim = document.querySelector(".kelasEmpat-kirim");
 const kelasEmpatTutup = document.querySelector(".kelasEmpat-tutup");
 const kelasEmpatAlert = document.querySelector(".kelasEmpat-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formkelasEmpat.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -780,7 +769,7 @@ formkelasEmpat.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -803,7 +792,6 @@ const kelasEnamLoading = document.querySelector(".kelasEnam-loading");
 const kelasEnamKirim = document.querySelector(".kelasEnam-kirim");
 const kelasEnamTutup = document.querySelector(".kelasEnam-tutup");
 const kelasEnamAlert = document.querySelector(".kelasEnam-alert");
-const waGroup = document.querySelector(".waGroup");
 
 formkelasEnam.addEventListener("submit", (e) => {
   // Jangan reload halaman
@@ -840,7 +828,7 @@ formkelasEnam.addEventListener("submit", (e) => {
       }, 5000);
 
       setTimeout(() => {
-        waGroup.classList.remove("d-none");
+        tampilAlertWagroup();
       }, 5000);
 
       // Kosongkan form
@@ -856,3 +844,12 @@ formkelasEnam.addEventListener("submit", (e) => {
       alert("Data gagal dikirim!");
     });
 });
+
+function tampilAlertWagroup() {
+  const waGroups = document.querySelectorAll(".waGroup");
+  waGroups.forEach((waGroup) => {
+    waGroup.classList.remove("d-none");
+  });
+}
+
+// tampilAlertWagroup();
