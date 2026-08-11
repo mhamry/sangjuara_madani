@@ -189,7 +189,7 @@ formPublic.addEventListener("submit", (e) => {
 });
 
 //Iptek
-const scriptURLiptek = "";
+const scriptURLiptek = "https://script.google.com/macros/s/AKfycbz2t1OapsB2YO0mKtkQtnn3b3C3rsiO87npIpyXAW6rx8jCCSWfaaweOsOiTE4xW8Fyvg/exec";
 const formiptek = document.forms["iptek"];
 const iptekLoading = document.querySelector(".iptek-loading");
 const iptekKirim = document.querySelector(".iptek-kirim");
@@ -245,7 +245,7 @@ formiptek.addEventListener("submit", (e) => {
 });
 
 //Literasi
-const scriptURLliterasi = "";
+const scriptURLliterasi = "https://script.google.com/macros/s/AKfycbwZiRiOVCSzfeg6jiPLJOdkGsq_JK4dwKF7lqxxYBsjP2HF_N7Ph8FB_VAEZdjrTcu1/exec";
 const formliterasi = document.forms["literasi"];
 const literasiLoading = document.querySelector(".literasi-loading");
 const literasiKirim = document.querySelector(".literasi-kirim");
@@ -295,6 +295,118 @@ formliterasi.addEventListener("submit", (e) => {
 
       literasiLoading.classList.add("d-none");
       literasiKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
+//Canva
+const scriptURLcanva = "https://script.google.com/macros/s/AKfycbxy2sYiYI64G4bRpnWf9t0V2TFY21atua02JLFKl0q3LoMzyCazGZ3NQqS9rTqca6XcOA/exec";
+const formcanva = document.forms["canva"];
+const canvaLoading = document.querySelector(".canva-loading");
+const canvaKirim = document.querySelector(".canva-kirim");
+const canvaTutup = document.querySelector(".canva-tutup");
+const canvaAlert = document.querySelector(".canva-alert");
+
+formcanva.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  canvaLoading.classList.remove("d-none");
+  canvaKirim.classList.add("d-none");
+  canvaTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLcanva, {
+    method: "POST",
+    body: new FormData(formcanva),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      canvaLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      canvaKirim.classList.remove("d-none");
+      canvaTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      canvaAlert.classList.remove("d-none");
+      canvaAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        canvaAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formcanva.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      canvaLoading.classList.add("d-none");
+      canvaKirim.classList.remove("d-none");
+
+      alert("Data gagal dikirim!");
+    });
+});
+
+//Poster
+const scriptURLposter = "https://script.google.com/macros/s/AKfycbxK8KUhkWgVNpIMNNfdrq9W8x7qgdOPqRYVGdTf67vyfv9V7SvFwLXYBjwLQcS-H1nS/exec";
+const formposter = document.forms["poster"];
+const posterLoading = document.querySelector(".poster-loading");
+const posterKirim = document.querySelector(".poster-kirim");
+const posterTutup = document.querySelector(".poster-tutup");
+const posterAlert = document.querySelector(".poster-alert");
+
+formposter.addEventListener("submit", (e) => {
+  // Jangan reload halaman
+  e.preventDefault();
+
+  // Tampilkan loading
+  posterLoading.classList.remove("d-none");
+  posterKirim.classList.add("d-none");
+  posterTutup.classList.add("d-none");
+
+  // KIRIM DATA KE GOOGLE APPS SCRIPT
+  fetch(scriptURLposter, {
+    method: "POST",
+    body: new FormData(formposter),
+  })
+    .then((response) => response.json())
+
+    .then((response) => {
+      console.log("Berhasil:", response);
+
+      // Sembunyikan loading
+      posterLoading.classList.add("d-none");
+
+      // Tampilkan tombol Kirim
+      posterKirim.classList.remove("d-none");
+      posterTutup.classList.remove("d-none");
+
+      // Tampilkan pesan berhasil
+      posterAlert.classList.remove("d-none");
+      posterAlert.classList.add("bounce");
+      //hilangkan alert
+      setTimeout(() => {
+        posterAlert.classList.add("d-none");
+      }, 6000);
+
+      // Kosongkan form
+      formposter.reset();
+    })
+
+    .catch((error) => {
+      console.error("Error:", error);
+
+      posterLoading.classList.add("d-none");
+      posterKirim.classList.remove("d-none");
 
       alert("Data gagal dikirim!");
     });
