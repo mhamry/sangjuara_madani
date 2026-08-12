@@ -6,10 +6,10 @@
 } */
 
 #bimbel {
-  scroll-margin-top: 60px;
+  scroll-margin-top: 40px;
 }
 #agenda {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 40px;
 }
 .navbar {
   font-family: "Viga", sans-serif;
@@ -356,6 +356,12 @@
   padding-right: 10px;
 }
 @media (min-width: 956px) {
+  #bimbel {
+    scroll-margin-top: 60px;
+  }
+  #agenda {
+    scroll-margin-top: 60px;
+  }
   .navbar {
     background-color: transparent;
     transition: 0.3s;
