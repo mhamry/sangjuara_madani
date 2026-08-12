@@ -1,14 +1,17 @@
-const tombolPoster = document.querySelector(".tombolPoster");
-tombolPoster.addEventListener("click", function (e) {
-  e.preventDefault();
+const tombolAlerts = document.querySelectorAll(".tombolAlert");
 
-  tombolPoster.removeAttribute("data-toggle");
-  tombolPoster.removeAttribute("data-target");
+tombolAlerts.forEach((tombolAlert) => {
+  tombolAlert.addEventListener("click", function (e) {
+    e.preventDefault();
 
-  Swal.fire({
-    title: "Mohon Maaf",
-    text: "Pendaftaran Pelatihan sudah ditutup.",
-    icon: "warning",
-    confirmButtonText: "Saya Mengerti",
+    tombolAlert.removeAttribute("data-toggle");
+    tombolAlert.removeAttribute("data-target");
+
+    Swal.fire({
+      title: "Mohon Maaf",
+      text: "Pendaftaran Pelatihan sudah ditutup.",
+      icon: "warning",
+      confirmButtonText: "Saya Mengerti",
+    });
   });
 });
